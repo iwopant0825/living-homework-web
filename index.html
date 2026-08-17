@@ -39,7 +39,7 @@
         <div class="track"><div id="progress"></div></div>
         <div id="status">0%</div>
       </section>
-      <div id="controls">WASD 이동 · Shift 빠르게 · Space 단차 넘기 · R 시작점</div>
+      <div id="controls">WASD 이동 · E 상호작용 · Shift 빠르게 · Space 단차 넘기 · R 시작점</div>
       <button id="fullscreen" type="button">전체 화면</button>
     </main>
     <script>
@@ -50,7 +50,7 @@
       const warning = document.querySelector('#warning');
       const fullscreen = document.querySelector('#fullscreen');
       const buildUrl = 'Build';
-      const loaderUrl = buildUrl + '/369d76eeb12c33bca00d7ad16e126437.loader.js';
+      const loaderUrl = buildUrl + '/fe64db82b12201264763f44770399c18.loader.js';
 
       function showBanner(message, type) {
         const item = document.createElement('div');
@@ -61,12 +61,12 @@
 
       const config = {
         arguments: [],
-        dataUrl: buildUrl + '/8f165f7e169346eedbba0e68cf52bc5b.data.unityweb',
-        frameworkUrl: buildUrl + '/c1423a6392dd8f8edd9a3de3e2b27c64.framework.js.unityweb',
-        codeUrl: buildUrl + '/08f83399f70c70aef7adb9c31012f0ef.wasm.unityweb',
+        dataUrl: buildUrl + '/8cd9beaa64cf914e1dfdcc77d03ea5df.data.unityweb',
+        frameworkUrl: buildUrl + '/bcf9d344745f4ab093026b807b4aa741.framework.js.unityweb',
+        codeUrl: buildUrl + '/9bbd70c007c243ee208b6f0dd43afd22.wasm.unityweb',
         streamingAssetsUrl: 'StreamingAssets',
         companyName: "Living Homework",
-        productName: "LIVING HOMEWORK — Walkthrough Prototype",
+        productName: "LIVING HOMEWORK — Last Night MVP",
         productVersion: "0.1.0-web",
         showBanner,
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.25)

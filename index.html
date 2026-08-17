@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#06101d" />
+    <title>LIVING HOMEWORK — 밤의 아파트</title>
+    <style>
+      :root { color-scheme: dark; font-family: Pretendard, "Malgun Gothic", system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #030813; }
+      body { display: grid; place-items: center; background: radial-gradient(circle at 58% 35%, #112d4a 0, #071421 38%, #02050b 76%); }
+      #stage { position: relative; width: min(100vw, 177.778vh); aspect-ratio: 16 / 9; max-height: 100vh; overflow: hidden; background: #06101d; box-shadow: 0 0 90px #000b; }
+      #unity-canvas { display: block; width: 100%; height: 100%; background: #06101d; outline: none; }
+      #loader { position: absolute; inset: 0; display: grid; place-content: center; gap: 20px; text-align: center; background: linear-gradient(155deg, #081a2aeF, #04070def); transition: opacity .45s ease; }
+      #loader.hidden { opacity: 0; pointer-events: none; }
+      .eyebrow { color: #6f96bd; font-size: 11px; letter-spacing: .28em; }
+      h1 { margin: 0; color: #eadcbf; font-size: clamp(25px, 4vw, 48px); letter-spacing: .04em; font-weight: 700; }
+      .copy { margin: 0; color: #91a9be; font-size: 13px; }
+      .track { width: min(420px, 70vw); height: 4px; overflow: hidden; border-radius: 99px; background: #ffffff18; }
+      #progress { width: 0; height: 100%; background: linear-gradient(90deg, #4b789e, #e1a45f); transition: width .15s linear; }
+      #status { color: #8399ad; font-size: 12px; font-variant-numeric: tabular-nums; }
+      #controls { position: absolute; left: 18px; bottom: 16px; padding: 9px 12px; border: 1px solid #ffffff16; border-radius: 8px; color: #b9c7d3; background: #03101bbb; backdrop-filter: blur(8px); font-size: 12px; opacity: .86; pointer-events: none; }
+      #fullscreen { position: absolute; right: 18px; bottom: 16px; border: 1px solid #ffffff24; border-radius: 8px; padding: 9px 12px; color: #e7dcc8; background: #071725cc; cursor: pointer; font: inherit; }
+      #fullscreen:hover { background: #102b42; }
+      #warning { position: absolute; left: 50%; top: 18px; width: min(760px, 90%); transform: translateX(-50%); z-index: 5; }
+      #warning > div { margin-bottom: 8px; padding: 10px 12px; border-radius: 7px; color: #f5ead4; background: #7c2d24e8; font-size: 12px; }
+      @media (max-width: 700px) { #controls { display: none; } #fullscreen { right: 10px; bottom: 10px; } }
+    </style>
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="unity-canvas" width=960 height=600 tabindex="0" aria-label="LIVING HOMEWORK 게임 화면"></canvas>
+      <div id="warning"></div>
+      <section id="loader" aria-live="polite">
+        <div class="eyebrow">A PAPER DOLL'S LAST NIGHT</div>
+        <h1>LIVING HOMEWORK</h1>
+        <p class="copy">작은 미술 숙제가 잠든 아파트를 깨우는 중입니다.</p>
+        <div class="track"><div id="progress"></div></div>
+        <div id="status">0%</div>
+      </section>
+      <div id="controls">WASD 이동 · Shift 빠르게 · Space 단차 넘기 · R 시작점</div>
+      <button id="fullscreen" type="button">전체 화면</button>
+    </main>
+    <script>
+      const canvas = document.querySelector('#unity-canvas');
+      const loader = document.querySelector('#loader');
+      const progress = document.querySelector('#progress');
+      const status = document.querySelector('#status');
+      const warning = document.querySelector('#warning');
+      const fullscreen = document.querySelector('#fullscreen');
+      const buildUrl = 'Build';
+      const loaderUrl = buildUrl + '/369d76eeb12c33bca00d7ad16e126437.loader.js';
+
+      function showBanner(message, type) {
+        const item = document.createElement('div');
+        item.textContent = message;
+        warning.appendChild(item);
+        if (type !== 'error') setTimeout(() => item.remove(), 5000);
+      }
+
+      const config = {
+        arguments: [],
+        dataUrl: buildUrl + '/8f165f7e169346eedbba0e68cf52bc5b.data.unityweb',
+        frameworkUrl: buildUrl + '/c1423a6392dd8f8edd9a3de3e2b27c64.framework.js.unityweb',
+        codeUrl: buildUrl + '/08f83399f70c70aef7adb9c31012f0ef.wasm.unityweb',
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: "Living Homework",
+        productName: "LIVING HOMEWORK — Walkthrough Prototype",
+        productVersion: "0.1.0-web",
+        showBanner,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.25)
+      };
+
+      const script = document.createElement('script');
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, value => {
+          const percent = Math.round(value * 100);
+          progress.style.width = percent + '%';
+          status.textContent = percent + '%';
+        }).then(instance => {
+          loader.classList.add('hidden');
+          canvas.focus();
+          fullscreen.onclick = () => instance.SetFullscreen(1);
+        }).catch(error => {
+          status.textContent = '불러오지 못했습니다';
+          showBanner(String(error), 'error');
+        });
+      };
+      script.onerror = () => showBanner('게임 로더를 내려받지 못했습니다. 새로고침해 주세요.', 'error');
+      document.body.appendChild(script);
+      canvas.addEventListener('pointerdown', () => canvas.focus());
+    </script>
+  </body>
+</html>
